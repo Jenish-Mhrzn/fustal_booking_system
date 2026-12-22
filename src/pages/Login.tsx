@@ -4,7 +4,7 @@ import { IoMdEyeOff } from "react-icons/io";
 import { IoEye } from "react-icons/io5";
 import logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
-// import axios from "axios";
+import axios from "axios";
 
 const inputClass =
   "w-full rounded-xl border border-neutral-300 bg-white p-2.5 text-sm outline-none transition placeholder:text-neutral-400 focus:border-[#0F5C5E] focus:ring-2 focus:ring-[#0F5C5E]/20";
@@ -51,13 +51,39 @@ const Login = () => {
       alert("Passwords do not match");
       return;
     }
-   
+    try {
+      const user = await axios.post("http://localhost:3000/api/users", {
+        user: {
+          username: formSignUp.username,
+          email: formSignUp.email,
+          password: formSignUp.password,
+          password_confirmation: formSignUp.confirmPassword,
+        },
+      });
+      console.log(user);
+      alert("Signup successfully");
+      setFormSignUp(signUpInitialValue);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   // login handler
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-   
+    try {
+      const user = await axios.post("http://localhost:3000/api/users/sign_in", {
+        user: {
+          email: formLogin.email,
+          password: formLogin.password,
+        },
+      });
+      console.log(user);
+      alert("Login successfully");
+      setFormLogin(loginInitialValue);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   const tabClass = (active: boolean) =>
@@ -209,7 +235,10 @@ const Login = () => {
                 />
                 <p className="text-center">
                   Don't have accout?{" "}
-                  <span className="cursor-pointer text-blue-500" onClick={()=>setToggleButton("signup")}>
+                  <span
+                    className="cursor-pointer text-blue-500"
+                    onClick={() => setToggleButton("signup")}
+                  >
                     Signup now
                   </span>
                 </p>

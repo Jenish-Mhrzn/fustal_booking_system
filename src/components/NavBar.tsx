@@ -6,7 +6,7 @@ const NavBar = () => {
   return (
     <nav className="flex  flex-row items-center justify-between sm:px-10 lg:px-15 py-4 border-b border-neutral-400 bg-white">
       <Link to="/" className="flex flex-row items-center gap-2">
-        <img src={logo} alt="LeafLedger logo" />
+        <img src={logo} alt="" />
         {/* <h1 className="font-semibold">LeafLedger</h1> */}
       </Link>
       <ul className="flex flex-row gap-8 text-neutral-700 ">
