@@ -1,18 +1,17 @@
 import { Routes, Route } from "react-router-dom";
-import NavBar from "../components/NavBar";
 import Login from "../pages/Login";
+import Home from "../pages/Home";
+import About from "../pages/About";
+import Contact from "../pages/Contact";
+import Pricing from "../pages/Pricing";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <>
-            <NavBar />
-          </>
-        }
-      />
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/pricing" element={<Pricing />} />
       <Route path="/login" element={<Login />} />
     </Routes>
   );

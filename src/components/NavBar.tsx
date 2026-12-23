@@ -1,47 +1,87 @@
-import { Link } from "react-router-dom";
-import Button from "./Button";
-import logo from "../assets/logo.png";
+import { Link, NavLink } from "react-router-dom";
+import Logo from "./Logo";
 
-const NavBar = () => {
+const navLinks = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+  { label: "Event", to: "/events" },
+  { label: "Pricing", to: "/pricing" },
+];
+
+const Navbar = () => {
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    [
+      "relative rounded-full px-4 py-2 text-sm font-semibold  duration-200",
+      isActive ? "text-emerald-600" : "text-black ",
+    ].join(" ");
+
   return (
-    <nav className="flex  flex-row items-center justify-between sm:px-10 lg:px-15 py-4 border-b border-neutral-400 bg-white">
-      <Link to="/" className="flex flex-row items-center gap-2">
-        <img src={logo} alt="" />
-        {/* <h1 className="font-semibold">LeafLedger</h1> */}
-      </Link>
-      <ul className="flex flex-row gap-8 text-neutral-700 ">
-        <li>
-          <a href="#home" className="cursor-pointer hover:text-green-800">
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="#pricing" className="cursor-pointer hover:text-green-800">
-            Pricing
-          </a>
-        </li>
-        <li>
-          <a href="#about" className="cursor-pointer hover:text-green-800">
-            About
-          </a>
-        </li>
-        <li>
-          <a href="#gallery" className="cursor-pointer hover:text-green-800">
-            Gallery
-          </a>
-        </li>
-      </ul>
-      <div className="flex flex-row gap-6">
-        <Link to={"/login"}>
-          <Button variant="primary" text="Log in" />
-        </Link>
+    <header className="sticky top-0 z-50 border-b border-neutral-300 backdrop-blur-xl">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between ">
+        <Logo />
 
-        <Link to={"/dashboard"}>
-          <Button variant="secondary" text="Open dashboard" />
-        </Link>
-      </div>
-    </nav>
+        {/*  navigation */}
+        <ul className="flex items-center gap-1 ">
+          {navLinks.map((link) => (
+            <li key={link.to}>
+              <NavLink to={link.to} end={link.to === "/"} className={linkClass}>
+                {({ isActive }) => (
+                  <>
+                    {link.label}
+                    <span
+                      className={[
+                        "absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-300",
+                        isActive ? "opacity-100" : "opacity-0",
+                      ].join(" ")}
+                    />
+                  </>
+                )}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
+        {/* Login button */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
+            <span className="h-6 w-px bg-white/10" aria-hidden="true" />
+
+            <Link
+              to="/login"
+              className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
+            >
+              Login
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Dashboard button */}
+          <div className="flex items-center gap-3">
+            <span className="h-6 w-px bg-white/10" aria-hidden="true" />
+
+            <Link
+              to="/dashboard"
+              className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
+            >
+              Open Dashboard
+            </Link>
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 };
 
-export default NavBar;
+export default Navbar;
