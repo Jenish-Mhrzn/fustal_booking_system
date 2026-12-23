@@ -28,7 +28,7 @@ const Logo = () => {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-lg font-extrabold tracking-tight text-purple-300">
+        <span className="text-lg font-extrabold tracking-tight text-slate-500">
           Futsal<span className="text-emerald-400">Hub</span>
         </span>
         <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-400">

@@ -91,7 +91,7 @@ const Home = () => {
                       key={slot.time}
                       className="flex items-center justify-between rounded-xl border border-white/5 bg-pitch-900/80 px-4 py-3"
                     >
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm font-semibold text-white ">
                         {slot.time}
                       </span>
                       <span

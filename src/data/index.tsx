@@ -67,3 +67,37 @@ export const timeSlotsDemo = [
   { time: "7:00 PM", status: "Available", free: true },
   { time: "8:00 PM", status: "Available", free: true },
 ];
+
+
+//footer datas
+export const exploreLinks = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Contact", to: "/contact" },
+  { label: "Pricing", to: "/pricing" },
+];
+
+export const supportLinks = [
+  { label: "Contact", to: "/contact" },
+  { label: "Login", to: "/login" },
+  { label: "FAQs", to: "/contact" },
+  { label: "Terms & Privacy", to: "/contact" },
+];
+
+export const socials = [
+  {
+    label: "Facebook",
+    href: "#",
+    path: "M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4V10c0-.6.4-1 1-1z",
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    path: "M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM17.5 6.5h.01M7 3.5h10A3.5 3.5 0 0120.5 7v10a3.5 3.5 0 01-3.5 3.5H7A3.5 3.5 0 013.5 17V7A3.5 3.5 0 017 3.5z",
+  },
+  {
+    label: "X",
+    href: "#",
+    path: "M4 4l7.2 9.3L4.4 20h2.2l5.6-5.6L16.8 20H20l-7.5-9.7L18.9 4h-2.2l-5 5.1L7.2 4H4z",
+  },
+];
