@@ -32,6 +32,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
       {/* How it works */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -68,8 +69,7 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-emerald-500/20 to-teal-500/5 blur-xl" />
+            <div>
               <div className="rounded-[1.75rem] border border-white/10 bg-pitch-800 p-7 shadow-2xl shadow-black/40">
                 <div className="flex items-center justify-between">
                   <div>

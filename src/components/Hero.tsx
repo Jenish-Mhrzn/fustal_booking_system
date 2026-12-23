@@ -31,8 +31,12 @@ const Hero = () => {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button text="Book a court →" variant="secondary"  />
-            <Button text="View Pricing →" variant="primary" />
+            <Link to="/login">
+              <Button text="Book a court →" variant="secondary" />
+            </Link>
+            <Link to="/pricing">
+              <Button text="View Pricing →" variant="primary" />
+            </Link>
           </div>
 
           {/* Stats */}
