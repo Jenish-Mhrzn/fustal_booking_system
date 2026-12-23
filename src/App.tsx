@@ -15,7 +15,7 @@ const ScrollToTop = () => {
 
 const App = () => {
   return (
-    <div className="flex min-h-screen flex-col bg-[#EFEEE9] text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#1a1a1a] text-slate-100">
       <ScrollToTop />
       <NavBar />
       <main className="flex-1">

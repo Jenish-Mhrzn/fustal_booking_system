@@ -5,7 +5,6 @@ const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
-  { label: "Event", to: "/events" },
   { label: "Pricing", to: "/pricing" },
 ];
 
@@ -13,7 +12,7 @@ const Navbar = () => {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     [
       "relative rounded-full px-4 py-2 text-sm font-semibold  duration-200",
-      isActive ? "text-emerald-600" : "text-black ",
+      isActive ? "text-emerald-600" : "text-white ",
     ].join(" ");
 
   return (
@@ -45,8 +44,6 @@ const Navbar = () => {
         {/* Login button */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3">
-            <span className="h-6 w-px bg-white/10" aria-hidden="true" />
-
             <Link
               to="/login"
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
@@ -69,8 +66,6 @@ const Navbar = () => {
 
           {/* Dashboard button */}
           <div className="flex items-center gap-3">
-            <span className="h-6 w-px bg-white/10" aria-hidden="true" />
-
             <Link
               to="/dashboard"
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"

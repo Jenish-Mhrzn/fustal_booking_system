@@ -31,7 +31,7 @@ const Logo = () => {
         <span className="text-lg font-extrabold tracking-tight text-purple-300">
           Futsal<span className="text-emerald-400">Hub</span>
         </span>
-        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-600">
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-400">
           Play · Book · Win
         </span>
       </span>

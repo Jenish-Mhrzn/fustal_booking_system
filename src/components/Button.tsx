@@ -16,7 +16,7 @@ const Button = ({
 }: ButtonProps) => {
   const variants = {
     primary: "",
-    secondary: "bg-[#003B1B] text-white",
+    secondary: "bg-emerald-400 text-white",
   };
 
   return (

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-label="Illustrated futsal court under floodlights">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#0d2c23" />
+      <stop offset="0.55" stop-color="#08211a" />
+      <stop offset="1" stop-color="#020a07" />
+    </linearGradient>
+
+    <linearGradient id="turf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#127a59" />
+      <stop offset="0.5" stop-color="#0b5a43" />
+      <stop offset="1" stop-color="#073a2b" />
+    </linearGradient>
+
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6ee7b7" stop-opacity="0.5" />
+      <stop offset="0.55" stop-color="#34d399" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.65" />
+    </radialGradient>
+
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7f3d0" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#a7f3d0" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+
+    <filter id="pitchShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#34d399" stroke-opacity="0.07" />
+    </pattern>
+  </defs>
+
+  <!-- Base -->
+  <rect width="720" height="900" fill="url(#bg)" />
+  <rect width="720" height="900" fill="url(#grid)" />
+
+  <!-- Floodlight glow -->
+  <ellipse cx="140" cy="70" rx="290" ry="210" fill="url(#glow)" filter="url(#soft)" />
+  <ellipse cx="610" cy="60" rx="250" ry="190" fill="url(#glow)" filter="url(#soft)" opacity="0.8" />
+
+  <!-- Light beams -->
+  <path d="M70 0 L330 610 L170 660 Z" fill="url(#beam)" />
+  <path d="M650 0 L410 610 L570 660 Z" fill="url(#beam)" opacity="0.7" />
+
+  <!-- Stands suggestion -->
+  <path d="M0 205 Q360 105 720 205" fill="none" stroke="#34d399" stroke-opacity="0.12" stroke-width="2" />
+  <path d="M0 240 Q360 140 720 240" fill="none" stroke="#34d399" stroke-opacity="0.08" stroke-width="2" />
+
+  <!-- Pitch -->
+  <g transform="rotate(-6 360 470)" filter="url(#pitchShadow)">
+    <rect x="92" y="176" width="536" height="580" rx="28" fill="url(#turf)" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="2.5" />
+
+    <!-- Mowing stripes -->
+    <g fill="#d1fae5" opacity="0.045">
+      <rect x="94" y="178" width="532" height="72" rx="20" />
+      <rect x="94" y="326" width="532" height="72" />
+      <rect x="94" y="474" width="532" height="72" />
+      <rect x="94" y="622" width="532" height="72" />
+      <rect x="94" y="738" width="532" height="16" rx="8" />
+    </g>
+
+    <!-- Pitch markings -->
+    <g fill="none" stroke="#d1fae5" stroke-opacity="0.5" stroke-width="2.5">
+      <line x1="92" y1="466" x2="628" y2="466" />
+      <circle cx="360" cy="466" r="74" />
+      <rect x="208" y="176" width="304" height="112" rx="2" />
+      <rect x="208" y="644" width="304" height="112" rx="2" />
+      <path d="M208 288 A44 44 0 0 1 252 332" stroke-opacity="0.35" />
+      <path d="M468 600 A44 44 0 0 0 512 644" stroke-opacity="0.35" />
+      <path d="M92 204 A28 28 0 0 0 120 176" stroke-opacity="0.35" />
+      <path d="M600 756 A28 28 0 0 0 628 728" stroke-opacity="0.35" />
+      <path d="M628 204 A28 28 0 0 1 600 176" stroke-opacity="0.35" />
+      <path d="M120 756 A28 28 0 0 1 92 728" stroke-opacity="0.35" />
+    </g>
+
+    <!-- Centre spot -->
+    <circle cx="360" cy="466" r="4" fill="#d1fae5" opacity="0.85" />
+
+    <!-- Goals -->
+    <g fill="#e6fdf5" opacity="0.75">
+      <rect x="300" y="158" width="120" height="18" rx="5" />
+      <rect x="300" y="756" width="120" height="18" rx="5" />
+    </g>
+    <g fill="none" stroke="#e6fdf5" stroke-opacity="0.3" stroke-width="2">
+      <path d="M300 158 L286 144 H434 L420 158" />
+      <path d="M300 774 L286 788 H434 L420 774" />
+    </g>
+  </g>
+
+  <!-- Players -->
+  <g transform="rotate(-6 360 470)">
+    <g>
+      <circle cx="292" cy="386" r="16" fill="#34d399" stroke="#052e23" stroke-width="4" />
+      <circle cx="292" cy="350" r="8" fill="#a7f3d0" />
+    </g>
+    <g>
+      <circle cx="438" cy="420" r="16" fill="#e2e8f0" stroke="#052e23" stroke-width="4" />
+      <circle cx="438" cy="384" r="8" fill="#f8fafc" />
+    </g>
+    <g>
+      <circle cx="330" cy="548" r="16" fill="#5eead4" stroke="#052e23" stroke-width="4" />
+      <circle cx="330" cy="512" r="8" fill="#ccfbf1" />
+    </g>
+    <g>
+      <circle cx="410" cy="522" r="16" fill="#fbbf24" stroke="#052e23" stroke-width="4" />
+      <circle cx="410" cy="486" r="8" fill="#fde68a" />
+    </g>
+
+    <!-- Futsal ball -->
+    <g transform="translate(360 442)">
+      <circle r="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <circle r="4.5" cx="0" cy="-5" fill="#0f172a" opacity="0.8" />
+      <circle r="4" cx="-5.5" cy="4" fill="#0f172a" opacity="0.8" />
+      <circle r="4" cx="5.5" cy="4" fill="#0f172a" opacity="0.8" />
+    </g>
+  </g>
+
+  <!-- Vignette -->
+  <rect width="720" height="900" fill="url(#vignette)" />
+</svg>
