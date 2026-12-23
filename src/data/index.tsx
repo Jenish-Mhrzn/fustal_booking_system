@@ -44,20 +44,17 @@ export const steps = [
   {
     number: "01",
     title: "Explore our court",
-    description:
-      "Check our court details, pricing, and available facilities before booking your match.",
+    text: "Check our court details, pricing, and available facilities before booking your match.",
   },
   {
     number: "02",
     title: "Pick your slot",
-    description:
-      "Choose a date and time that works for the squad, then confirm your booking.",
+    text: "Choose a date and time that works for the squad, then confirm your booking.",
   },
   {
     number: "03",
     title: "Show up & play",
-    description:
-      "Get your confirmation, invite your friends, and hit the pitch. That's it.",
+    text: "Get your confirmation, invite your friends, and hit the pitch. That's it.",
   },
 ];
 
@@ -67,7 +64,6 @@ export const timeSlotsDemo = [
   { time: "7:00 PM", status: "Available", free: true },
   { time: "8:00 PM", status: "Available", free: true },
 ];
-
 
 //footer datas
 export const exploreLinks = [
@@ -99,5 +95,31 @@ export const socials = [
     label: "X",
     href: "#",
     path: "M4 4l7.2 9.3L4.4 20h2.2l5.6-5.6L16.8 20H20l-7.5-9.7L18.9 4h-2.2l-5 5.1L7.2 4H4z",
+  },
+];
+
+//About page data
+export const milestones = [
+  { title: "1", text: "Futsal venue" },
+  { title: "100+", text: "Registered players" },
+  { title: "100+", text: "Matches booked" },
+  { title: "4.9/5", text: "Player rating" },
+];
+
+export const values = [
+  {
+    title: "Players first",
+    text: "Every feature we build starts with one question: does it make playing futsal easier?",
+    logo: "⚽",
+  },
+  {
+    title: "Total transparency",
+    text: "Real prices, real availability, real reviews. No surprises at the venue.",
+    logo: "🔍",
+  },
+  {
+    title: "Stronger communities",
+    text: "We help local courts thrive and bring more people into the beautiful game.",
+    logo: "🤝",
   },
 ];
