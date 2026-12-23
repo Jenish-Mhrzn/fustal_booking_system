@@ -123,3 +123,22 @@ export const values = [
     logo: "🤝",
   },
 ];
+
+//contact data
+export const contactCards = [
+  {
+    title: "Call us",
+    info: "+977 98 1234 5678",
+    desc: "Mon – Sat, 8:00 AM – 9:00 PM",
+  },
+  {
+    title: "Email us",
+    info: "hello@futsalhub.com",
+    desc: "We reply within 24 hours",
+  },
+  {
+    title: "Visit us",
+    info: "12 Green Pitch Road",
+    desc: "Kathmandu 44600, Nepal",
+  },
+];

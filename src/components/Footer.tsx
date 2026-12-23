@@ -6,7 +6,7 @@ import { socials } from "../data";
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-white/5 bg-pitch-900">
+    <footer className="relative border-t border-white/5 bg-pitch-900 bg-emerald-900/5">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">

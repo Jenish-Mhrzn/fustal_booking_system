@@ -34,7 +34,7 @@ const Navbar = () => {
                         isActive ? "opacity-100" : "opacity-0",
                       ].join(" ")}
                     />
-                  </>
+                  </> 
                 )}
               </NavLink>
             </li>
