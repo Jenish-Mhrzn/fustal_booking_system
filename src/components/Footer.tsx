@@ -104,7 +104,7 @@ const Footer = () => {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-emerald-400 px-4 py-2.5 text-xs font-bold text-pitch-950 transition hover:bg-emerald-300"
+                className=" rounded-full bg-emerald-400 px-4 py-2.5 text-xs font-bold text-pitch-950 transition hover:bg-emerald-300"
               >
                 Join
               </button>
