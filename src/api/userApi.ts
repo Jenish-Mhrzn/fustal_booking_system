@@ -1,5 +1,7 @@
 import axios from "axios";
+import axiosInstance from "./axiosInstance";
 
+//signup api endpoint
 export const signUpUser = async (formSignUp: {
   username: string;
   email: any;
@@ -21,6 +23,7 @@ export const signUpUser = async (formSignUp: {
   }
 };
 
+//login api endpoint
 export const signInUser = async (formLogin: { email: any; password: any }) => {
   try {
     const response = await axios.post(
@@ -32,6 +35,16 @@ export const signInUser = async (formLogin: { email: any; password: any }) => {
         },
       },
     );
+    return response.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+//logout api endpoint
+export const logoutUser = async () => {
+  try {
+    const response = await axiosInstance.delete("users/sign_out");
     return response.data;
   } catch (err) {
     console.log(err);

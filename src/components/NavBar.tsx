@@ -1,5 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
 import Logo from "./Logo";
+import { useAuth } from "../context/AuthContext";
+import Button from "./Button";
+import { logoutUser } from "../api/userApi";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -9,11 +12,22 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const { user, setUser } = useAuth();
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     [
       "relative rounded-full px-4 py-2 text-sm font-semibold  duration-200",
       isActive ? "text-emerald-600" : "text-white ",
     ].join(" ");
+
+  const handleLogout = async () => {
+    try {
+      const userLogout = await logoutUser();
+      setUser(null);
+      console.log(userLogout);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-300 backdrop-blur-xl">
@@ -34,7 +48,7 @@ const Navbar = () => {
                         isActive ? "opacity-100" : "opacity-0",
                       ].join(" ")}
                     />
-                  </> 
+                  </>
                 )}
               </NavLink>
             </li>
@@ -44,24 +58,33 @@ const Navbar = () => {
         {/* Login button */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3">
-            <Link
-              to="/login"
-              className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
-            >
-              Login
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden="true"
+            {user ? (
+              <Button
+                text="logout"
+                variant="secondary"
+                className="rounded-full"
+                onClick={handleLogout}
+              />
+            ) : (
+              <Link
+                to="/login"
+                className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
               >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
+                Login
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+            )}
           </div>
 
           {/* Dashboard button */}
