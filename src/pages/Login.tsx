@@ -7,6 +7,7 @@ import pitch from "../assets/futsal-court.svg";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Logo from "../components/Logo";
+import { signInUser, signUpUser } from "../api/userApi";
 
 const inputClass =
   "w-full rounded-xl border border-white/10 bg-black/30 p-3.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20";
@@ -49,14 +50,7 @@ const Login = () => {
       return;
     }
     try {
-      const user = await axios.post("http://localhost:3000/api/users", {
-        user: {
-          username: formSignUp.username,
-          email: formSignUp.email,
-          password: formSignUp.password,
-          password_confirmation: formSignUp.confirmPassword,
-        },
-      });
+      const user = await signUpUser(formSignUp);
       console.log(user);
       alert("Signup successfully");
       setFormSignUp(signUpInitialValue);
@@ -69,12 +63,7 @@ const Login = () => {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const user = await axios.post("http://localhost:3000/api/users/sign_in", {
-        user: {
-          email: formLogin.email,
-          password: formLogin.password,
-        },
-      });
+      const user = await signInUser(formLogin);
       console.log(user);
       alert("Login successfully");
       setFormLogin(loginInitialValue);
@@ -108,7 +97,7 @@ const Login = () => {
             <Logo />
             <div className="max-w-sm">
               <h2 className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Member only perk
               </h2>
               <h1 className="text-3xl font-extrabold text-white">

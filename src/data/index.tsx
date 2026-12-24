@@ -178,7 +178,6 @@ export const periods = [
 ];
 
 export const pricingContent = [
-  "Book any standard court",
   "60 minutes per booking",
   "Secure online booking",
   "Pay at the venue",
