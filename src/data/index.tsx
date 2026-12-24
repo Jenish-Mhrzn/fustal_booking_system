@@ -142,3 +142,44 @@ export const contactCards = [
     desc: "Kathmandu 44600, Nepal",
   },
 ];
+
+//pricing data
+export const extras = [
+  {
+    title: "Floodlight included",
+    text: "Every quoted price includes court lighting — no evening surcharge.",
+  },
+  {
+    title: "No booking fees",
+    text: "What you see is what you pay. Zero hidden charges at checkout.",
+  },
+  {
+    title: "Cancel with ease",
+    text: "Free cancellation afetr booking",
+  },
+];
+
+export const periods = [
+  {
+    name: "Morning",
+    time: "6:00 AM - 12:00 PM",
+    description: "Perfect for early morning games",
+  },
+  {
+    name: "Afternoon",
+    time: "12:00 PM - 5:00 PM",
+    description: "Best value for regular players",
+  },
+  {
+    name: "Evening",
+    time: "5:00 PM - 10:00 PM",
+    description: "Perfect for after-work matches",
+  },
+];
+
+export const pricingContent = [
+  "Book any standard court",
+  "60 minutes per booking",
+  "Secure online booking",
+  "Pay at the venue",
+];
