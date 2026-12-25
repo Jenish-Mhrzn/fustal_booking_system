@@ -1,9 +1,14 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FaFolder, FaRegCalendarAlt } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 import { IoMdDocument } from "react-icons/io";
 import { TbReportAnalyticsFilled } from "react-icons/tb";
 import Logo from "../Logo";
+import { PiSignOut } from "react-icons/pi";
+import { GoHome } from "react-icons/go";
+import Button from "../Button";
+import { logoutUser } from "../../api/userApi";
+import { useAuth } from "../../context/AuthContext";
 
 const navItems = [
   { to: "/admin_dashboard", label: "Bookings", icon: MdDashboard, exact: true },
@@ -37,11 +42,20 @@ type sideBarProps = {
 };
 
 const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
+  const { setUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    const data = await logoutUser();
+    setUser(null);
+    alert("Logout Successfully");
+    navigate("/");
+  };
   return (
     <div
-      className={`fixed w-50 sm:w-64 h-screen z-20 ${sideBarOpen ? "translate-x-0" : "-translate-x-64"} lg:translate-x-0 lg:static z-20`}
+      className={`fixed flex flex-col w-50 sm:w-64 h-screen z-20 ${sideBarOpen ? "translate-x-0" : "-translate-x-64"} lg:translate-x-0 lg:static z-20 border-r border-emerald-400/30`}
     >
-      <div className={`flex justify-between items-center p-2 py-3 `}>
+      <div className={`flex justify-between items-center p-2 py-4`}>
         <Logo />
         <button
           className="text-4xl lg:hidden mb-2 mt-2"
@@ -51,7 +65,7 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
         </button>
       </div>
 
-      <div className="mt-2 p-4 space-y-3 text-lg cursor-pointer">
+      <div className="mt-2 p-4 space-y-3 text-lg cursor-pointer ">
         {navItems.map(({ to, label, icon: Icon, exact }) => (
           <NavLink
             key={to}
@@ -59,7 +73,7 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
             end={exact}
             onClick={() => setSideBarOpen(false)}
             className={({ isActive }) =>
-              `flex gap-4 p-3 rounded-lg cursor-pointer  ${
+              `flex gap-4 p-2 rounded-lg cursor-pointer  ${
                 isActive
                   ? "bg-green-100 text-green-700 font-semibold"
                   : "text-white hover:bg-emerald-400/20"
@@ -70,6 +84,19 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
             <h1 className="text-sm">{label}</h1>
           </NavLink>
         ))}
+      </div>
+      <div className="mt-auto flex flex-col gap-3 p-4">
+        <hr className="text-emerald-400/40" />
+        <div className="space-y-5 py-3">
+          <Link to={"/"} className="flex items-center gap-3">
+            <GoHome />
+            <span>Back to Landing</span>
+          </Link>
+          <div className="flex gap-3 items-center text-red-400 cursor-pointer">
+            <PiSignOut />
+            <button onClick={handleSignOut} className="cursor-pointer">Sign out</button>
+          </div>
+        </div>
       </div>
     </div>
   );

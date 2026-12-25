@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./AdminSidebar";
+import { useAuth } from "../../context/AuthContext";
 
 type pagePath =
   | "/admin_dashboard"
@@ -29,12 +30,12 @@ const pageTitles: Record<pagePath, { title: string; subtitle: string }> = {
     subtitle: "Manage futsal gallery images",
   },
   "/admin_dashboard/contact_list": {
-    title: "User Contacts",
+    title: "Contacted Users",
     subtitle: "View user contact messages",
   },
   "/admin_dashboard/subscription": {
     title: "Subscription",
-    subtitle: "Manage your subscription",
+    subtitle: "View user email subscription",
   },
   "/admin_dashboard/profile": {
     title: "Profile",
@@ -43,6 +44,7 @@ const pageTitles: Record<pagePath, { title: string; subtitle: string }> = {
 };
 
 const Layout = () => {
+  const { user } = useAuth();
   const location = useLocation();
   const [sideBarOpen, setSideBarOpen] = useState(false);
 
@@ -54,7 +56,7 @@ const Layout = () => {
       <Sidebar sideBarOpen={sideBarOpen} setSideBarOpen={setSideBarOpen} />
 
       <main className="flex-1 overflow-y-auto">
-        <header className="flex sticky top-0 z-10 justify-between items-center p-4">
+        <header className="flex sticky top-0 z-10 justify-between items-center p-4 px-6 border-b border-emerald-400/30">
           <button
             className="p-2 text-xl font-bold lg:hidden"
             onClick={() => setSideBarOpen(!sideBarOpen)}
@@ -66,12 +68,16 @@ const Layout = () => {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
               {currentTitle.title}
             </h1>
-            <p className="text-sm text-gray-500">
-              {currentTitle.subtitle}
-            </p>
+            <p className="text-sm text-gray-500">{currentTitle.subtitle}</p>
           </div>
 
-          <div className="bg-gray-500 h-10 w-10 rounded-full"></div>
+          <div className="flex gap-2 items-center">
+            <div className="bg-gray-500 h-10 w-10 rounded-full"></div>
+            <div>
+              <h2>{user?.username}</h2>
+              <span className="text-sm text-emerald-400">{user?.role}</span>
+            </div>
+          </div>
         </header>
 
         <Outlet />

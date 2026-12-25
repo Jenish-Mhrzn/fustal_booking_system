@@ -13,6 +13,8 @@ import Contact_list from "../pages/admin_pages/Contact_list";
 import Subscription from "../pages/admin_pages/Subscription";
 import Profile from "../pages/admin_pages/Profile";
 import PublicLayout from "../layouts/PublicLayouts";
+import ProtectedRoutes from "./ProtectedRoutes";
+import PublicRoutes from "./PublicRoutes";
 
 const AppRoutes = () => {
   return (
@@ -22,18 +24,29 @@ const AppRoutes = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/pricing" element={<Pricing />} />
-        <Route path="/login" element={<Login />} />
+
+        {/* public route for login */}
+        <Route element={<PublicRoutes />}>
+          <Route path="/login" element={<Login />} />
+        </Route>
       </Route>
 
       {/* admin dashboard routes */}
-      <Route path="/admin_dashboard" element={<Layout />}>
-        <Route index element={<Bookings />} />
-        <Route path="accounts" element={<Accounts />} />
-        <Route path="blockslots" element={<BlockSlots />} />
-        <Route path="gallery" element={<Gallery />} />
-        <Route path="contact_list" element={<Contact_list />} />
-        <Route path="subscription" element={<Subscription />} />
-        <Route path="Profile" element={<Profile />} />
+      <Route element={<ProtectedRoutes />}>
+        <Route path="/admin_dashboard" element={<Layout />}>
+          <Route index element={<Bookings />} />
+          <Route path="accounts" element={<Accounts />} />
+          <Route path="blockslots" element={<BlockSlots />} />
+          <Route path="gallery" element={<Gallery />} />
+          <Route path="contact_list" element={<Contact_list />} />
+          <Route path="subscription" element={<Subscription />} />
+          <Route path="Profile" element={<Profile />} />
+        </Route>
+      </Route>
+
+      {/* customer dashboard routes *** By default customer dashboard *** */}
+      <Route element={<ProtectedRoutes />}>
+        <Route path="/customer_dashboard" element={<Layout />}></Route>
       </Route>
     </Routes>
   );

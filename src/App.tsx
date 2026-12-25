@@ -16,7 +16,6 @@ const App = () => {
   return (
     <div className="flex min-h-screen flex-col bg-[#1a1a1a] text-slate-100">
       <ScrollToTop />
-
       <main className="flex-1">
         <AppRoutes />
       </main>
