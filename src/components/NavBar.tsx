@@ -12,7 +12,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const { user, setUser } = useAuth();
+  const { user, setUser, loading } = useAuth();
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     [
       "relative rounded-full px-4 py-2 text-sm font-semibold  duration-200",
@@ -21,11 +21,12 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     try {
-      const userLogout = await logoutUser();
+      await logoutUser();
       setUser(null);
-      console.log(userLogout);
+      alert("Logout successfully");
     } catch (err) {
-      console.log(err);
+      console.error("Logout failed", err);
+      alert("Logout failed. Please try again.");
     }
   };
 
@@ -58,7 +59,7 @@ const Navbar = () => {
         {/* Login button */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3">
-            {user ? (
+            {loading ? null : user ? (
               <Button
                 text="logout"
                 variant="secondary"

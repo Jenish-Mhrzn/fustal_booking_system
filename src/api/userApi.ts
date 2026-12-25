@@ -1,26 +1,21 @@
-import axios from "axios";
 import axiosInstance from "./axiosInstance";
 
 //signup api endpoint
 export const signUpUser = async (formSignUp: {
   username: string;
-  email: any;
-  password: any;
-  confirmPassword: any;
+  email: string;
+  password: string;
+  confirmPassword: string;
 }) => {
-  try {
-    const response = await axios.post("http://localhost:3000/api/users", {
-      user: {
-        username: formSignUp.username,
-        email: formSignUp.email,
-        password: formSignUp.password,
-        password_confirmation: formSignUp.confirmPassword,
-      },
-    });
-    return response.data;
-  } catch (err) {
-    console.log(err);
-  }
+  const response = await axiosInstance.post("/users", {
+    user: {
+      username: formSignUp.username,
+      email: formSignUp.email,
+      password: formSignUp.password,
+      password_confirmation: formSignUp.confirmPassword,
+    },
+  });
+  return response.data;
 };
 
 //login api endpoint
@@ -28,7 +23,7 @@ export const signInUser = async (formLogin: {
   email: string;
   password: string;
 }) => {
-  const response = await axios.post("http://localhost:3000/api/users/sign_in", {
+  const response = await axiosInstance.post("/users/sign_in", {
     user: {
       email: formLogin.email,
       password: formLogin.password,
@@ -40,10 +35,6 @@ export const signInUser = async (formLogin: {
 
 //logout api endpoint
 export const logoutUser = async () => {
-  try {
-    const response = await axiosInstance.delete("users/sign_out");
-    return response.data;
-  } catch (err) {
-    console.log(err);
-  }
+  const response = await axiosInstance.delete("/users/sign_out");
+  return response.data;
 };

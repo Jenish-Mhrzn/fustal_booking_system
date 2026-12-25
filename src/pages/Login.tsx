@@ -4,9 +4,11 @@ import { IoMdEyeOff } from "react-icons/io";
 import { IoEye } from "react-icons/io5";
 import logo from "../assets/logo.png";
 import pitch from "../assets/futsal-court.svg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
 import { signInUser, signUpUser } from "../api/userApi";
+import { meApi } from "../api/meApi";
+import { useAuth } from "../context/AuthContext";
 
 const inputClass =
   "w-full rounded-xl border border-white/10 bg-black/30 p-3.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20";
@@ -20,6 +22,8 @@ const Login = () => {
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [toggleButton, setToggleButton] = useState<"login" | "signup">("login");
+  const navigate = useNavigate();
+  const { setUser } = useAuth();
 
   const loginInitialValue = { email: "", password: "" };
   const signUpInitialValue = {
@@ -49,12 +53,17 @@ const Login = () => {
       return;
     }
     try {
-      const user = await signUpUser(formSignUp);
-      console.log(user);
+      await signUpUser(formSignUp);
+      try {
+        setUser(await meApi());
+      } catch (err) {
+        console.log("Signup succeeded but no active session", err);
+      }
       alert("Signup successfully");
       setFormSignUp(signUpInitialValue);
     } catch (err) {
       console.log(err);
+      alert("Signup failed");
     }
   };
 
@@ -63,12 +72,15 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const user = await signInUser(formLogin);
-
-      console.log(user);
-      alert("Login successfully");
-
+      await signInUser(formLogin);
+      const user = await meApi();
+      if (!user) {
+        throw new Error("Session was not created");
+      }
+      setUser(user);
       setFormLogin(loginInitialValue);
+      alert("Login successfully");
+      navigate("/");
     } catch (err) {
       console.log(err);
       alert("Invalid email or password");
