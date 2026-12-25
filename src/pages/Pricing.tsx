@@ -6,6 +6,7 @@ import axios from "axios";
 import type { Price } from "../components/PricingBox";
 import PricingBox from "../components/PricingBox";
 import { fetchPrice } from "../api/pricingApi";
+import Footer from "../components/Footer";
 
 const Pricing = () => {
   const [prices, setPrices] = useState<Price[]>([]);
@@ -35,6 +36,7 @@ const Pricing = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

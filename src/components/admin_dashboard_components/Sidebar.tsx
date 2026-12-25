@@ -1,0 +1,73 @@
+import { NavLink } from "react-router-dom";
+import { FaFolder, FaRegCalendarAlt } from "react-icons/fa";
+import { MdDashboard } from "react-icons/md";
+import { IoMdDocument } from "react-icons/io";
+import { TbReportAnalyticsFilled } from "react-icons/tb";
+
+const navItems = [
+  { to: "/admin_dashboard", label: "Bookings", icon: MdDashboard, exact: true },
+  { to: "/admin_dashboard/accounts", label: "User Accounts", icon: FaFolder },
+  {
+    to: "/admin_dashboard/blockslots",
+    label: "Block Dates & Slots",
+    icon: FaRegCalendarAlt,
+  },
+  {
+    to: "/admin_dashboard/gallery",
+    label: "Image Gallery",
+    icon: IoMdDocument,
+  },
+  {
+    to: "/admin_dashboard/contact_list",
+    label: "User Contacts",
+    icon: TbReportAnalyticsFilled,
+  },
+  {
+    to: "/admin_dashboard/subscription",
+    label: "Subscription",
+    icon: FaFolder,
+  },
+  { to: "/admin_dashboard/profile", label: "Profile", icon: MdDashboard },
+];
+
+type sideBarProps = {
+  sideBarOpen: any;
+  setSideBarOpen: any;
+};
+
+const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
+  return (
+    <div
+      className={`fixed w-50 sm:w-64 h-screen z-20 ${sideBarOpen ? "translate-x-0" : "-translate-x-64"} lg:translate-x-0 lg:static z-20`}
+    >
+      <div className={`flex justify-between items-center p-2 py-3 `}>
+        <h1 className="font-bold text-2xl mb-2 mt-1">Logo</h1>
+        <button
+          className="text-4xl lg:hidden mb-2 mt-1"
+          onClick={() => setSideBarOpen(false)}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="mt-2 p-4 space-y-3 text-lg cursor-pointer">
+        {navItems.map(({ to, label, icon: Icon, exact }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={exact}
+            onClick={() => setSideBarOpen(false)}
+            className={({ isActive }) =>
+              `flex gap-3 p-3 rounded-lg ${isActive ? "bg-neutral-400" : ""}`
+            }
+          >
+            <Icon className="self-center" />
+            <h1>{label}</h1>
+          </NavLink>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;

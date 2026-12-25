@@ -1,4 +1,5 @@
 import Button from "../components/Button";
+import Footer from "../components/Footer";
 import GridBox from "../components/GridBox";
 import PageHeader from "../components/PageHeader";
 import { contactCards } from "../data";
@@ -100,6 +101,7 @@ const Contact = () => {
           </form>
         </div>
       </section>
+      <Footer/>
     </div>
   );
 };

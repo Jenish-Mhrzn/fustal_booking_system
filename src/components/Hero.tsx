@@ -5,7 +5,7 @@ import Button from "./Button";
 const stats = [
   { value: "06:00 - 22:00", label: "Daily court hours" },
   { value: "1 Court", label: "Pro cushioned turf" },
-  { value: "1000", label: "Starting slot rate" },
+  { value: "1000 Rs", label: "Starting slot rate" },
 ];
 
 const Hero = () => {

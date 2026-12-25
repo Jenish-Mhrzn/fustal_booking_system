@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import { milestones, values } from "../data";
 import GridBox from "../components/GridBox";
+import Footer from "../components/Footer";
 
 const About = () => {
   return (
@@ -75,6 +76,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      <Footer/>
     </div>
   );
 };

@@ -90,7 +90,13 @@ const Navbar = () => {
           {/* Dashboard button */}
           <div className="flex items-center gap-3">
             <Link
-              to="/dashboard"
+              to={
+                user?.role === "admin"
+                  ? "/admin_dashboard"
+                  : user?.role === "staff"
+                    ? "/staff_dashboard"
+                    : "/customer_dashboard"
+              }
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-bold text-pitch-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-emerald-400/40"
             >
               Open Dashboard

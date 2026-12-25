@@ -4,6 +4,7 @@ import { features } from "../data";
 import { Link } from "react-router-dom";
 import { steps } from "../data";
 import { timeSlotsDemo } from "../data";
+import Footer from "../components/Footer";
 
 const Home = () => {
   return (
@@ -61,7 +62,7 @@ const Home = () => {
                     <div>
                       <h3 className="font-bold text-white">{step.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                        {step.description}
+                        {step.text}
                       </p>
                     </div>
                   </div>
@@ -142,6 +143,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+      <Footer/>
     </div>
   );
 };
