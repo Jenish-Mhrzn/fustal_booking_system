@@ -5,7 +5,6 @@ import { IoEye } from "react-icons/io5";
 import logo from "../assets/logo.png";
 import pitch from "../assets/futsal-court.svg";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import Logo from "../components/Logo";
 import { signInUser, signUpUser } from "../api/userApi";
 
@@ -62,13 +61,17 @@ const Login = () => {
   // login handler
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     try {
       const user = await signInUser(formLogin);
+
       console.log(user);
       alert("Login successfully");
+
       setFormLogin(loginInitialValue);
     } catch (err) {
       console.log(err);
+      alert("Invalid email or password");
     }
   };
 
