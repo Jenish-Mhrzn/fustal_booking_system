@@ -3,6 +3,7 @@ import { FaFolder, FaRegCalendarAlt } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 import { IoMdDocument } from "react-icons/io";
 import { TbReportAnalyticsFilled } from "react-icons/tb";
+import Logo from "../Logo";
 
 const navItems = [
   { to: "/admin_dashboard", label: "Bookings", icon: MdDashboard, exact: true },
@@ -41,9 +42,9 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
       className={`fixed w-50 sm:w-64 h-screen z-20 ${sideBarOpen ? "translate-x-0" : "-translate-x-64"} lg:translate-x-0 lg:static z-20`}
     >
       <div className={`flex justify-between items-center p-2 py-3 `}>
-        <h1 className="font-bold text-2xl mb-2 mt-1">Logo</h1>
+        <Logo />
         <button
-          className="text-4xl lg:hidden mb-2 mt-1"
+          className="text-4xl lg:hidden mb-2 mt-2"
           onClick={() => setSideBarOpen(false)}
         >
           ×
@@ -58,11 +59,15 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
             end={exact}
             onClick={() => setSideBarOpen(false)}
             className={({ isActive }) =>
-              `flex gap-3 p-3 rounded-lg ${isActive ? "bg-neutral-400" : ""}`
+              `flex gap-4 p-3 rounded-lg cursor-pointer  ${
+                isActive
+                  ? "bg-green-100 text-green-700 font-semibold"
+                  : "text-white hover:bg-emerald-400/20"
+              }`
             }
           >
             <Icon className="self-center" />
-            <h1>{label}</h1>
+            <h1 className="text-sm">{label}</h1>
           </NavLink>
         ))}
       </div>
