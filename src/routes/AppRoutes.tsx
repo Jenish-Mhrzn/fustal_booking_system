@@ -15,6 +15,10 @@ import Profile from "../pages/admin_pages/Profile";
 import PublicLayout from "../layouts/PublicLayouts";
 import ProtectedRoutes from "./ProtectedRoutes";
 import PublicRoutes from "./PublicRoutes";
+import BookingHistory from "../pages/customer_pages/BookingHistory";
+import BookCourt from "../pages/customer_pages/BookCourt";
+import CustomerProfile from "../pages/customer_pages/Profile";
+import CustomerLayout from "../components/customer_dashboard_components/CustomerLayout";
 
 const AppRoutes = () => {
   return (
@@ -46,7 +50,11 @@ const AppRoutes = () => {
 
       {/* customer dashboard routes *** By default customer dashboard *** */}
       <Route element={<ProtectedRoutes />}>
-        <Route path="/customer_dashboard" element={<Layout />}></Route>
+        <Route path="/customer_dashboard" element={<CustomerLayout />}>
+          <Route index element={<BookingHistory />} />
+          <Route path="book_court" element={<BookCourt />} />
+          <Route path="customer_profile" element={<CustomerProfile />} />
+        </Route>
       </Route>
     </Routes>
   );

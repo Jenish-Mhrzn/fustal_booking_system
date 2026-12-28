@@ -6,7 +6,7 @@ import { TbReportAnalyticsFilled } from "react-icons/tb";
 import Logo from "../Logo";
 import { PiSignOut } from "react-icons/pi";
 import { GoHome } from "react-icons/go";
-import Button from "../Button";
+// import Button from "../Button";
 import { logoutUser } from "../../api/userApi";
 import { useAuth } from "../../context/AuthContext";
 
@@ -47,6 +47,7 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
 
   const handleSignOut = async () => {
     const data = await logoutUser();
+    console.log(data);
     setUser(null);
     alert("Logout Successfully");
     navigate("/");
@@ -94,7 +95,9 @@ const Sidebar = ({ sideBarOpen, setSideBarOpen }: sideBarProps) => {
           </Link>
           <div className="flex gap-3 items-center text-red-400 cursor-pointer">
             <PiSignOut />
-            <button onClick={handleSignOut} className="cursor-pointer">Sign out</button>
+            <button onClick={handleSignOut} className="cursor-pointer">
+              Sign out
+            </button>
           </div>
         </div>
       </div>
